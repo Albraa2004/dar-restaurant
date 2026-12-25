@@ -273,7 +273,13 @@ $("installBtn").onclick = async () => {
   installPrompt = null; $("installBtn").hidden = true;
 };
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  let reloading = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (reloading) return; reloading = true; window.location.reload();
+  });
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").then(reg => reg.update()).catch(() => {});
+  });
 }
 
 /* ---------- تشغيل ---------- */
