@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="مطعم دار — مشويات وطواجن على أصولها. اعرف أقرب فرع ليك واطلب في دقيقة.">
+<meta name="theme-color" content="#1e1b16">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'">
+<meta name="referrer" content="no-referrer">
+<title>دار — مشويات وطواجن | أقرب فرع ليك</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#menu">تخطي إلى المنيو</a>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="دار — الصفحة الرئيسية">
+    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="24" r="12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M24 12c4 5 4 19 0 24-4-5-4-19 0-24Z" fill="currentColor"/></svg>
+    <span>دار</span>
+  </a>
+  <nav class="nav" aria-label="التنقل الرئيسي">
+    <a href="#menu">المنيو</a><a href="#branches">الفروع</a><a href="#story">حكايتنا</a><a href="#reserve">احجز طاولة</a>
+  </nav>
+  <div class="top-actions">
+    <button id="installBtn" class="btn ghost" type="button" hidden>نزّل التطبيق</button>
+    <button id="cartBtn" class="btn solid" type="button">طلبك · <span id="cartCount">0</span></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">مشويات فحم · طواجن بلدي · عيش بيطلع سخن</p>
+      <h1>الأكل اللي<br>بيتاكل <em>بالإيد</em><br>ويتشال في القلب</h1>
+      <p class="lead">من 2016 وإحنا بنشوي على فحم طبيعي، وبنخبز العيش قدامك، وبنقدم الطاجن وهو بيغلي. اختار أكلك، وهنقولك أقرب فرع ليك دلوقتي.</p>
+      <div class="hero-cta">
+        <a class="btn solid big" href="#menu">شوف المنيو واطلب</a>
+        <button id="locateBtn" class="btn outline big" type="button">اعرف أقرب فرع ليّا</button>
+      </div>
+      <p class="nearest-line" id="nearestLine" role="status">بنحدد موقعك عشان نقولك أقرب فرع…</p>
+      <ul class="hero-facts">
+        <li><b>4.9</b><span>تقييم 12 ألف عميل</span></li>
+        <li><b>35 دقيقة</b><span>متوسط التوصيل</span></li>
+        <li><b>6 فروع</b><span>في القاهرة الكبرى</span></li>
+      </ul>
+    </div>
+    <figure class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 520 520" role="img">
+        <circle cx="260" cy="260" r="238" fill="#e9dfce"/>
+        <circle cx="260" cy="260" r="196" fill="#faf6ef"/>
+        <circle cx="260" cy="260" r="150" fill="#f1e7d3"/>
+        <g fill="#8a4b2a"><rect x="150" y="196" width="220" height="34" rx="17" transform="rotate(-14 260 213)"/><rect x="150" y="252" width="220" height="34" rx="17" transform="rotate(-14 260 269)"/><rect x="150" y="308" width="220" height="34" rx="17" transform="rotate(-14 260 325)"/></g>
+        <g stroke="#5b3a22" stroke-width="7" stroke-linecap="round"><path d="M128 252 392 186"/><path d="M128 308 392 242"/><path d="M128 364 392 298"/></g>
+        <g fill="#c2512f"><circle cx="196" cy="176" r="17"/><circle cx="330" cy="150" r="13"/><circle cx="356" cy="356" r="16"/><circle cx="170" cy="372" r="12"/></g>
+        <g fill="#5b6236"><ellipse cx="238" cy="146" rx="26" ry="11" transform="rotate(-24 238 146)"/><ellipse cx="372" cy="252" rx="26" ry="11" transform="rotate(28 372 252)"/><ellipse cx="150" cy="300" rx="24" ry="10" transform="rotate(-38 150 300)"/></g>
+        <g fill="none" stroke="#c9b896" stroke-width="3" stroke-linecap="round"><path d="M216 96c-12-16 12-24 0-42"/><path d="M262 92c-12-16 12-24 0-42"/><path d="M308 96c-12-16 12-24 0-42"/></g>
+      </svg>
+      <figcaption>مشكل دار على الفحم — الطبق اللي بدأنا بيه</figcaption>
+    </figure>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><span>كباب ضاني · ريش على الفحم · طاجن عكاوي · فتة بالخل والثوم · كنافة نابلسية · عصير قصب ·</span><span>كباب ضاني · ريش على الفحم · طاجن عكاوي · فتة بالخل والثوم · كنافة نابلسية · عصير قصب ·</span></div>
+
+  <section id="menu" class="section">
+    <div class="section-head">
+      <div><p class="kicker">المنيو</p><h2>اطلب اللي نفسك فيه</h2></div>
+      <p class="section-note">الأسعار بالجنيه وشاملة الضريبة. أي صنف يوصلك مش سخن، تمنه علينا.</p>
+    </div>
+    <div class="filters" id="filters" role="tablist" aria-label="تصنيفات المنيو"></div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
+
+  <section id="branches" class="section branches">
+    <div class="section-head">
+      <div><p class="kicker">فروعنا</p><h2>أقرب دار ليك</h2></div>
+      <div class="branch-tools">
+        <button id="locateBtn2" class="btn solid" type="button">حدّد موقعي</button>
+        <label class="area-label">أو اختار منطقتك
+          <select id="areaSelect"><option value="">اختر منطقة…</option></select>
+        </label>
+      </div>
+    </div>
+    <p class="branch-status" id="branchStatus" role="status">اسمح بتحديد الموقع وهنرتب الفروع من الأقرب للأبعد على طول.</p>
+    <div class="branch-grid" id="branchGrid"></div>
+  </section>
+
+  <section id="story" class="section story">
+    <div class="story-copy">
+      <p class="kicker">حكايتنا</p>
+      <h2>بدأنا بمحل صغير في الزمالك، ولسه بنشوي بنفس الطريقة</h2>
+      <p>الحاج محمود فتح أول دار سنة 2016 بفرن فحم واحد وترابيزتين. القاعدة من يومها ما اتغيرتش: لحمة بلدي بتتقطع الصبح، تتبيلة بتتعمل في المحل، وعيش بيطلع من الفرن على الطاولة. كبرنا وبقينا ستة فروع، بس كل فرع فيه نفس الفرن ونفس الريحة.</p>
+      <ul class="story-points">
+        <li>فحم طبيعي، من غير غاز ولا كهربا في الشوي</li>
+        <li>مطبخ مفتوح تشوف أكلك وهو بيتحضر</li>
+        <li>خضار ولحوم من موردين محليين كل يوم</li>
+      </ul>
+    </div>
+    <blockquote class="quote">
+      <p>«أحسن مشويات كلتها في القاهرة من سنين. الريش بتقع من العضم، والخدمة تحسسك إنك في بيتك.»</p>
+      <cite>— سارة م.، عميلة فرع المعادي</cite>
+      <div class="quote-stars" aria-label="خمس نجوم">★★★★★</div>
+    </blockquote>
+  </section>
+
+  <section id="reserve" class="section reserve">
+    <div>
+      <p class="kicker">احجز طاولة</p>
+      <h2>جاي مع العيلة؟ احجز مكانك</h2>
+      <p class="section-note">سيب اسمك ورقمك وعدد الأفراد، وهنأكد الحجز برسالة واتساب في أقل من ساعة في مواعيد العمل.</p>
+    </div>
+    <form id="reserveForm" class="reserve-form" novalidate>
+      <label>الاسم<input id="rName" autocomplete="name" maxlength="60" required></label>
+      <label>رقم الموبايل<input id="rPhone" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="01xxxxxxxxx" required></label>
+      <label>الفرع<select id="rBranch"></select></label>
+      <label>عدد الأفراد<input id="rGuests" type="number" min="1" max="30" value="2" required></label>
+      <label>اليوم<input id="rDate" type="date" required></label>
+      <label>الساعة<input id="rTime" type="time" value="20:00" required></label>
+      <p class="form-msg" id="reserveMsg" role="status"></p>
+      <button class="btn solid big" type="submit">أكّد الحجز عبر واتساب</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-brand">دار</div>
+  <p>مشويات وطواجن على أصولها — القاهرة الكبرى</p>
+  <p class="foot-small">يوميًا من 12 ظهرًا حتى 1 بعد منتصف الليل · <span dir="ltr">+20 100 000 0000</span></p>
+  <p class="foot-small">© <span id="year"></span> مطعم دار. كل الحقوق محفوظة.</p>
+</footer>
+
+<nav class="mobile-nav" aria-label="تنقل سريع">
+  <a href="#menu">المنيو</a><a href="#branches">أقرب فرع</a>
+  <button id="cartBtnMobile" type="button">طلبك · <span id="cartCountMobile">0</span></button>
+  <a href="#reserve">احجز</a>
+</nav>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <aside class="panel" aria-label="سلة الطلب">
+    <div class="panel-head"><h2>طلبك</h2><button id="closeCart" class="icon-btn" type="button" aria-label="إغلاق السلة">✕</button></div>
+    <p class="panel-branch" id="panelBranch">الفرع: هنحدده حسب موقعك</p>
+    <div id="cartLines"></div>
+    <div class="total-row"><span>الإجمالي</span><b><span id="total">0</span> ج.م</b></div>
+    <form id="orderForm" novalidate>
+      <label>الاسم<input id="oName" autocomplete="name" maxlength="60" required></label>
+      <label>رقم الموبايل<input id="oPhone" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="01xxxxxxxxx" required></label>
+      <label>العنوان<textarea id="oAddress" rows="2" maxlength="220" required></textarea></label>
+      <label>ملاحظات<textarea id="oNotes" rows="2" maxlength="220" placeholder="من غير شطة، صوص زيادة…"></textarea></label>
+      <p class="form-msg" id="orderMsg" role="status"></p>
+      <button class="btn solid big full" type="submit">ابعت الطلب واتساب</button>
+      <p class="pay-note">الدفع عند الاستلام كاش أو كارت. التوصيل بيتحسب حسب الفرع والمنطقة.</p>
+    </form>
+  </aside>
+</div>
+<script src="app.js" defer></script>
+</body>
+</html>

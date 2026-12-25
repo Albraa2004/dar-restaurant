@@ -1,0 +1,270 @@
+"use strict";
+/* مطعم دار — عدّل هنا فقط قبل النشر: رقم واتساب المطعم بصيغة دولية من غير + */
+const WHATSAPP_NUMBER = "201000000000";
+
+const MENU = [
+  {id:1,cat:"مشويات",name:"مشكل دار على الفحم",desc:"كباب وكفتة وريش وفراخ مشوية على فحم طبيعي، مع أرز بسمتي وسلطات وعيش بلدي سخن.",price:520,tag:"الأكثر طلبًا"},
+  {id:2,cat:"مشويات",name:"ريش ضاني",desc:"ريش ضاني بلدي متبلة بالروزماري والثوم، بتتشوي على طلبك بالدرجة اللي تحبها.",price:460,tag:"توقيع الشيف"},
+  {id:3,cat:"مشويات",name:"كباب وكفتة",desc:"نص كيلو كباب وكفتة ضاني، طحينة وسلطة بلدي وبطاطس محمرة.",price:430},
+  {id:4,cat:"مشويات",name:"فرخة مشوية كاملة",desc:"فرخة بلدي متبلة 12 ساعة في زبادي وبهارات دار، مع ثومية وبطاطس.",price:340},
+  {id:5,cat:"طواجن",name:"طاجن عكاوي بالبصل",desc:"عكاوي مستوية على نار هادية أربع ساعات مع بصل مكرمل، وبتتقدم بتغلي في الطاجن.",price:390,tag:"يستاهل التجربة"},
+  {id:6,cat:"طواجن",name:"فتة لحمة بالخل والثوم",desc:"فتة مصرية على أصولها: عيش محمص وأرز وصلصة خل وثوم وقطع لحمة محمرة.",price:270},
+  {id:7,cat:"طواجن",name:"طاجن بامية باللحمة",desc:"بامية بلدي ولحمة موزة في صلصة طماطم بالثوم والكزبرة.",price:290},
+  {id:8,cat:"مقبلات",name:"ممبار محشي",desc:"ممبار محشي أرز متبل ومتحمر، مع سلطة خضراء وليمون.",price:170},
+  {id:9,cat:"مقبلات",name:"سلطات دار",desc:"طحينة وبابا غنوج وسلطة بلدي، مع عيش بلدي طالع من الفرن.",price:75},
+  {id:10,cat:"مقبلات",name:"بطاطس بالجبنة",desc:"بطاطس مقرمشة بصوص جبنة شيدر وهالبينو.",price:105},
+  {id:11,cat:"حلويات ومشروبات",name:"كنافة نابلسية",desc:"كنافة بالجبنة العكاوي وفستق حلبي، بتتعمل على الطلب.",price:125,tag:"حلو الختام"},
+  {id:12,cat:"حلويات ومشروبات",name:"أم علي بالمكسرات",desc:"أم علي باللبن والقشطة البلدي والمكسرات المحمصة.",price:95},
+  {id:13,cat:"حلويات ومشروبات",name:"عصير قصب بالليمون",desc:"قصب معصور لحظيًا مع ليمون وزنجبيل.",price:50}
+];
+
+const BRANCHES = [
+  {id:"zamalek",name:"فرع الزمالك",area:"الزمالك",address:"12 شارع البرازيل، الزمالك",lat:30.0609,lng:31.2194,phone:"+20 100 000 0001",hours:"12 ظهرًا – 1 صباحًا"},
+  {id:"heliopolis",name:"فرع مصر الجديدة",area:"مصر الجديدة",address:"45 شارع الحجاز، مصر الجديدة",lat:30.0910,lng:31.3225,phone:"+20 100 000 0002",hours:"12 ظهرًا – 1 صباحًا"},
+  {id:"nasr",name:"فرع مدينة نصر",area:"مدينة نصر",address:"8 شارع مصطفى النحاس، مدينة نصر",lat:30.0511,lng:31.3656,phone:"+20 100 000 0003",hours:"12 ظهرًا – 2 صباحًا"},
+  {id:"maadi",name:"فرع المعادي",area:"المعادي",address:"21 شارع 9، المعادي",lat:29.9602,lng:31.2569,phone:"+20 100 000 0004",hours:"12 ظهرًا – 1 صباحًا"},
+  {id:"newcairo",name:"فرع التجمع الخامس",area:"التجمع الخامس",address:"شارع التسعين، التجمع الخامس",lat:30.0074,lng:31.4913,phone:"+20 100 000 0005",hours:"12 ظهرًا – 2 صباحًا"},
+  {id:"october",name:"فرع 6 أكتوبر",area:"6 أكتوبر",address:"المحور المركزي، 6 أكتوبر",lat:29.9765,lng:30.9440,phone:"+20 100 000 0006",hours:"12 ظهرًا – 1 صباحًا"}
+];
+
+const $ = id => document.getElementById(id);
+const money = n => n.toLocaleString("ar-EG");
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem("dar-cart") || "{}"); } catch (_) { cart = {}; }
+let nearestBranch = null;
+
+function saveCart(){ try { localStorage.setItem("dar-cart", JSON.stringify(cart)); } catch (_) {} }
+function cartEntries(){
+  return Object.entries(cart)
+    .map(([id,qty]) => ({item:MENU.find(i => i.id === Number(id)), qty}))
+    .filter(x => x.item && x.qty > 0);
+}
+
+/* ---------- المنيو ---------- */
+function renderFilters(){
+  const cats = ["الكل", ...new Set(MENU.map(i => i.cat))];
+  $("filters").replaceChildren(...cats.map((c,idx) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = c; b.setAttribute("role","tab");
+    if (idx === 0) b.classList.add("active");
+    b.onclick = () => {
+      document.querySelectorAll("#filters button").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); renderMenu(c);
+    };
+    return b;
+  }));
+}
+function renderMenu(cat = "الكل"){
+  const items = MENU.filter(i => cat === "الكل" || i.cat === cat);
+  $("menuGrid").replaceChildren(...items.map(item => {
+    const card = document.createElement("article"); card.className = "dish";
+    const top = document.createElement("div"); top.className = "dish-top";
+    const h = document.createElement("h3"); h.textContent = item.name;
+    const dots = document.createElement("span"); dots.className = "dots";
+    const price = document.createElement("span"); price.className = "price";
+    price.textContent = money(item.price) + " ج.م";
+    top.append(h, dots, price);
+    const p = document.createElement("p"); p.textContent = item.desc;
+    const row = document.createElement("div");
+    if (item.tag) {
+      const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = item.tag;
+      row.append(tag);
+    }
+    const add = document.createElement("button");
+    add.type = "button"; add.className = "add-btn"; add.textContent = "ضيف لطلبك";
+    add.setAttribute("aria-label", "ضيف " + item.name + " لطلبك");
+    add.onclick = () => { cart[item.id] = Math.min(20, (cart[item.id] || 0) + 1); saveCart(); renderCart(); };
+    row.append(add);
+    card.append(top, p, row);
+    return card;
+  }));
+}
+
+/* ---------- السلة ---------- */
+function renderCart(){
+  const entries = cartEntries();
+  const count = entries.reduce((s,x) => s + x.qty, 0);
+  $("cartCount").textContent = count;
+  $("cartCountMobile").textContent = count;
+  $("total").textContent = money(entries.reduce((s,x) => s + x.item.price * x.qty, 0));
+  $("panelBranch").textContent = nearestBranch
+    ? "طلبك هيتحضر في: " + nearestBranch.name
+    : "الفرع: هنحدده حسب موقعك";
+  if (!entries.length) {
+    const empty = document.createElement("p");
+    empty.textContent = "طلبك فاضي لسه. اختار حاجة من المنيو وهتلاقيها هنا.";
+    $("cartLines").replaceChildren(empty);
+    return;
+  }
+  $("cartLines").replaceChildren(...entries.map(({item,qty}) => {
+    const line = document.createElement("div"); line.className = "cart-line";
+    const label = document.createElement("span");
+    label.textContent = item.name + " — " + money(item.price * qty) + " ج.م";
+    const controls = document.createElement("span"); controls.className = "qty";
+    const minus = document.createElement("button"); minus.type = "button"; minus.textContent = "−";
+    minus.setAttribute("aria-label","تقليل كمية " + item.name);
+    minus.onclick = () => { cart[item.id] = qty - 1; if (cart[item.id] <= 0) delete cart[item.id]; saveCart(); renderCart(); };
+    const q = document.createElement("b"); q.textContent = qty;
+    const plus = document.createElement("button"); plus.type = "button"; plus.textContent = "+";
+    plus.setAttribute("aria-label","زيادة كمية " + item.name);
+    plus.onclick = () => { cart[item.id] = Math.min(20, qty + 1); saveCart(); renderCart(); };
+    controls.append(minus, q, plus);
+    line.append(label, controls);
+    return line;
+  }));
+}
+function openCart(){ $("drawer").classList.add("open"); $("drawer").setAttribute("aria-hidden","false"); }
+function closeCart(){ $("drawer").classList.remove("open"); $("drawer").setAttribute("aria-hidden","true"); }
+$("cartBtn").onclick = openCart;
+$("cartBtnMobile").onclick = openCart;
+$("closeCart").onclick = closeCart;
+$("drawer").addEventListener("click", e => { if (e.target.id === "drawer") closeCart(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeCart(); });
+
+function validPhone(v){ return /^01[0125][0-9]{8}$/.test(v); }
+function setMsg(el, text, ok){
+  el.textContent = text;
+  el.className = "form-msg " + (ok ? "ok" : "err");
+}
+$("orderForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const msg = $("orderMsg");
+  const entries = cartEntries();
+  const name = $("oName").value.trim(), phone = $("oPhone").value.trim();
+  const address = $("oAddress").value.trim(), notes = $("oNotes").value.trim();
+  if (!entries.length) return setMsg(msg, "ضيف صنف واحد على الأقل من المنيو.", false);
+  if (name.length < 2) return setMsg(msg, "اكتب اسمك عشان نعرف نناديك.", false);
+  if (!validPhone(phone)) return setMsg(msg, "اكتب رقم موبايل مصري صحيح من 11 رقم يبدأ بـ01.", false);
+  if (address.length < 8) return setMsg(msg, "اكتب عنوان توصيل واضح: المنطقة والشارع ورقم العمارة.", false);
+  const total = entries.reduce((s,x) => s + x.item.price * x.qty, 0);
+  const lines = ["طلب جديد من موقع دار", ""];
+  if (nearestBranch) lines.push("الفرع الأقرب: " + nearestBranch.name, "");
+  entries.forEach(x => lines.push("- " + x.item.name + " × " + x.qty + " = " + x.item.price * x.qty + " ج.م"));
+  lines.push("", "الإجمالي: " + total + " ج.م", "الاسم: " + name, "الموبايل: " + phone, "العنوان: " + address);
+  if (notes) lines.push("ملاحظات: " + notes);
+  setMsg(msg, "تمام، هنفتح واتساب عشان تبعت الطلب للفرع.", true);
+  window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener,noreferrer");
+});
+
+/* ---------- أقرب فرع ---------- */
+function distanceKm(aLat,aLng,bLat,bLng){
+  const R = 6371, rad = d => d * Math.PI / 180;
+  const dLat = rad(bLat - aLat), dLng = rad(bLng - aLng);
+  const h = Math.sin(dLat/2)**2 + Math.cos(rad(aLat)) * Math.cos(rad(bLat)) * Math.sin(dLng/2)**2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+function renderBranches(sorted){
+  $("branchGrid").replaceChildren(...sorted.map((b,idx) => {
+    const card = document.createElement("article");
+    card.className = "branch" + (idx === 0 && b.dist != null ? " nearest" : "");
+    if (idx === 0 && b.dist != null) {
+      const badge = document.createElement("span"); badge.className = "badge";
+      badge.textContent = "الأقرب ليك"; card.append(badge);
+    }
+    const h = document.createElement("h3"); h.textContent = b.name;
+    const addr = document.createElement("p"); addr.textContent = b.address;
+    const hours = document.createElement("p"); hours.textContent = "يوميًا " + b.hours + " · " + b.phone;
+    card.append(h, addr, hours);
+    if (b.dist != null) {
+      const d = document.createElement("p"); d.className = "dist";
+      d.textContent = "يبعد عنك حوالي " + b.dist.toFixed(1) + " كم" +
+        " · توصيل تقريبي " + Math.max(20, Math.round(18 + b.dist * 4)) + " دقيقة";
+      card.append(d);
+    }
+    const links = document.createElement("div"); links.className = "links";
+    const dir = document.createElement("a");
+    dir.href = "https://www.google.com/maps/dir/?api=1&destination=" + b.lat + "," + b.lng;
+    dir.target = "_blank"; dir.rel = "noopener noreferrer"; dir.textContent = "الاتجاهات ↗";
+    const call = document.createElement("a");
+    call.href = "tel:" + b.phone.replace(/\s/g,""); call.textContent = "اتصل بالفرع";
+    links.append(dir, call);
+    card.append(links);
+    return card;
+  }));
+}
+function applyLocation(lat, lng, sourceLabel){
+  const sorted = BRANCHES
+    .map(b => ({...b, dist: distanceKm(lat, lng, b.lat, b.lng)}))
+    .sort((a,b) => a.dist - b.dist);
+  nearestBranch = sorted[0];
+  renderBranches(sorted);
+  renderCart();
+  const text = "أقرب فرع ليك هو " + nearestBranch.name + "، على بعد حوالي " +
+    nearestBranch.dist.toFixed(1) + " كم" + (sourceLabel ? " (" + sourceLabel + ")" : "") + ".";
+  $("branchStatus").textContent = text;
+  $("nearestLine").textContent = text;
+}
+function locate(){
+  if (!("geolocation" in navigator)) {
+    $("branchStatus").textContent = "متصفحك مش بيدعم تحديد الموقع. اختار منطقتك من القائمة وهنرتب الفروع.";
+    return;
+  }
+  $("branchStatus").textContent = "بنجيب موقعك… اسمح للمتصفح بتحديد الموقع.";
+  navigator.geolocation.getCurrentPosition(
+    pos => applyLocation(pos.coords.latitude, pos.coords.longitude, "من موقعك الحالي"),
+    () => {
+      $("branchStatus").textContent = "ما قدرناش نحدد موقعك. اختار منطقتك من القائمة وهنقولك أقرب فرع على طول.";
+      $("nearestLine").textContent = "اختار منطقتك من قسم الفروع وهنقولك أقرب فرع.";
+    },
+    {enableHighAccuracy:false, timeout:10000, maximumAge:300000}
+  );
+}
+$("locateBtn").onclick = () => { locate(); document.getElementById("branches").scrollIntoView({behavior:"smooth"}); };
+$("locateBtn2").onclick = locate;
+
+/* اختيار منطقة يدويًا كبديل */
+const AREAS = [
+  {name:"وسط البلد",lat:30.0444,lng:31.2357},{name:"الزمالك",lat:30.0609,lng:31.2194},
+  {name:"المهندسين والدقي",lat:30.0588,lng:31.2001},{name:"مصر الجديدة",lat:30.0910,lng:31.3225},
+  {name:"مدينة نصر",lat:30.0511,lng:31.3656},{name:"المعادي",lat:29.9602,lng:31.2569},
+  {name:"التجمع الخامس",lat:30.0074,lng:31.4913},{name:"6 أكتوبر والشيخ زايد",lat:29.9765,lng:30.9440},
+  {name:"الجيزة والهرم",lat:30.0131,lng:31.2089},{name:"شبرا",lat:30.1118,lng:31.2456}
+];
+AREAS.forEach(a => {
+  const o = document.createElement("option");
+  o.value = a.name; o.textContent = a.name; $("areaSelect").append(o);
+});
+$("areaSelect").onchange = e => {
+  const area = AREAS.find(a => a.name === e.target.value);
+  if (area) applyLocation(area.lat, area.lng, "من منطقة " + area.name);
+};
+
+/* ---------- الحجز ---------- */
+BRANCHES.forEach(b => {
+  const o = document.createElement("option");
+  o.value = b.name; o.textContent = b.name; $("rBranch").append(o);
+});
+$("reserveForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const msg = $("reserveMsg");
+  const name = $("rName").value.trim(), phone = $("rPhone").value.trim();
+  const branch = $("rBranch").value, guests = $("rGuests").value;
+  const date = $("rDate").value, time = $("rTime").value;
+  if (name.length < 2) return setMsg(msg, "اكتب اسمك.", false);
+  if (!validPhone(phone)) return setMsg(msg, "اكتب رقم موبايل مصري صحيح من 11 رقم.", false);
+  if (!date || !time) return setMsg(msg, "اختار اليوم والساعة.", false);
+  const text = ["حجز طاولة في دار", "الاسم: " + name, "الموبايل: " + phone,
+    "الفرع: " + branch, "عدد الأفراد: " + guests, "اليوم: " + date, "الساعة: " + time].join("\n");
+  setMsg(msg, "تمام، هنفتح واتساب لتأكيد الحجز مع الفرع.", true);
+  window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+});
+
+/* ---------- تطبيق الموبايل (PWA) ---------- */
+let installPrompt = null;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault(); installPrompt = e; $("installBtn").hidden = false;
+});
+$("installBtn").onclick = async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null; $("installBtn").hidden = true;
+};
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+
+/* ---------- تشغيل ---------- */
+$("year").textContent = new Date().getFullYear();
+renderFilters(); renderMenu(); renderBranches(BRANCHES.map(b => ({...b, dist:null}))); renderCart();
+locate(); /* تحديد الموقع مباشرة عند فتح الموقع */
