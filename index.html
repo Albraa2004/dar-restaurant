@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="جمرة — مشويات وطواجن على نار هادية. طبلية على قدّ عددكم، ووقت حقيقي قبل ما تطلب، ولو وصل بارد الحلو علينا.">
-<meta name="theme-color" content="#1e1b16">
+<meta name="theme-color" content="#17110d">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'">
 <meta name="referrer" content="no-referrer">
 <title>جمرة — مشويات على نار هادية | أقرب فرع ليك</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 <a class="skip" href="#menu">تخطي إلى المنيو</a>
@@ -51,12 +51,24 @@
     </div>
     <figure class="hero-art">
       <img src="images/hero.webp" alt="طبلية مشويات جمرة على الفحم مع سلطات وعيش بلدي" width="800" height="800" fetchpriority="high">
-      <figcaption>دي مش صورة إعلان. دي طبلية ليلة جمعة عادية عندنا.</figcaption>
+      <span class="ember-badge" id="emberBadge">الجمرة مولعة دلوقتي</span><figcaption>دي مش صورة إعلان. دي طبلية ليلة جمعة عادية عندنا.</figcaption>
     </figure>
   </section>
 
   <div class="marquee" aria-hidden="true"><span>على مهلك · النار الهادية ما بتكذبش · الطبلية على قدّكم · لو وصل بارد الحلو علينا ·</span><span>على مهلك · النار الهادية ما بتكذبش · الطبلية على قدّكم · لو وصل بارد الحلو علينا ·</span></div>
 
+
+  <section class="section mood">
+    <div class="section-head"><div><p class="kicker">مش عارف تطلب إيه؟</p><h2>مزاجك إيه النهاردة؟</h2></div>
+    <p class="section-note">قولنا حالتك، وإحنا نقولك الطبق اللي معمول عشانها. من غير لف في المنيو كله.</p></div>
+    <div class="mood-btns" role="group" aria-label="اختر مزاجك">
+      <button type="button" class="mood-btn" data-mood="hungry">جعان على الآخر</button>
+      <button type="button" class="mood-btn" data-mood="family">لمة عيلة</button>
+      <button type="button" class="mood-btn" data-mood="light">عايز حاجة خفيفة</button>
+      <button type="button" class="mood-btn" data-mood="sweet">نفسي في حلو</button>
+    </div>
+    <div class="mood-card" id="moodCard" aria-live="polite"></div>
+  </section>
 
   <section id="tray" class="section tray">
     <div class="tray-copy">
@@ -163,6 +175,6 @@
     </form>
   </aside>
 </div>
-<script src="app.js?v=4" defer></script>
+<script src="app.js?v=5" defer></script>
 </body>
 </html>

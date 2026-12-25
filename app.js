@@ -18,6 +18,7 @@ const MENU = [
   {id:13,cat:"حلويات ومشروبات",name:"عصير قصب بالليمون",desc:"قصب معصور لحظيًا مع ليمون وزنجبيل.",price:50}
 ];
 
+const FIRE = {1:35,2:25,3:25,4:45,5:240,6:20,7:180,8:15,9:5,10:12,11:10,12:12,13:3};
 const BRANCHES = [
   {id:"zamalek",name:"فرع الزمالك",area:"الزمالك",address:"12 شارع البرازيل، الزمالك",lat:30.0609,lng:31.2194,phone:"+20 100 000 0001",hours:"12 ظهرًا – 1 صباحًا"},
   {id:"heliopolis",name:"فرع مصر الجديدة",area:"مصر الجديدة",address:"45 شارع الحجاز، مصر الجديدة",lat:30.0910,lng:31.3225,phone:"+20 100 000 0002",hours:"12 ظهرًا – 1 صباحًا"},
@@ -69,7 +70,9 @@ function renderMenu(cat = "الكل"){
     price.textContent = money(item.price) + " ج.م";
     top.append(h, dots, price);
     const p = document.createElement("p"); p.textContent = item.desc;
-    const row = document.createElement("div");
+    const row = document.createElement("div"); row.className = "dish-row";
+    const fire = document.createElement("span"); fire.className = "fire-time";
+    fire.textContent = "على النار " + FIRE[item.id] + " دقيقة"; row.append(fire);
     if (item.tag) {
       const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = item.tag;
       row.append(tag);
@@ -336,3 +339,39 @@ document.querySelectorAll(".tray-btn").forEach(btn=>{
     renderTray(Number(btn.dataset.n)); };
 });
 renderTray(4);
+
+/* ---------- وقت النار + مزاجك + حالة الجمرة ---------- */
+const MOODS = {
+  hungry:{id:1,why:"جعان على الآخر؟ ما تلفش. مشكل جمرة فيه كباب وكفتة وريش وفراخ، وبيشبع راجل جاي من الشغل من غير فطار."},
+  family:{id:1,why:"لمة عيلة يعني طبلية، مش أطباق منفصلة. ابدأ بالمشكل، ولو انتوا أربعة أو ستة انزل لقسم الطبلية تحت وسيب الحساب علينا."},
+  light:{id:9,why:"خفيف؟ سلطات جمرة بعيش طالع من الفرن، ومعاها عصير قصب بالليمون من المنيو. شبع من غير تقل."},
+  sweet:{id:11,why:"نفسك في حلو؟ الكنافة النابلسية بتتعمل على الطلب وجبنتها بتشد. دي مش كنافة قاعدة في فاترينة من الصبح."}
+};
+function renderMood(key){
+  const mood = MOODS[key]; if (!mood) return;
+  const item = MENU.find(i=>i.id===mood.id);
+  const card = $("moodCard"); card.replaceChildren();
+  const img = document.createElement("img");
+  img.src = "images/dish-" + String(item.id).padStart(2,"0") + ".webp";
+  img.alt = item.name; img.width = 720; img.height = 540;
+  const box = document.createElement("div");
+  const h = document.createElement("h3"); h.textContent = item.name + " · " + money(item.price) + " ج.م";
+  const p = document.createElement("p"); p.textContent = mood.why;
+  const add = document.createElement("button"); add.type="button"; add.className="btn solid";
+  add.textContent = "ضيفه لطلبي";
+  add.onclick = () => { cart[item.id]=Math.min(20,(cart[item.id]||0)+1); saveCart(); renderCart();
+    flyToCart(img); showToast("اتضاف " + item.name + " لطلبك"); };
+  box.append(h,p,add); card.append(img,box);
+}
+document.querySelectorAll(".mood-btn").forEach(btn=>{
+  btn.onclick=()=>{ document.querySelectorAll(".mood-btn").forEach(x=>x.classList.toggle("active",x===btn));
+    renderMood(btn.dataset.mood); };
+});
+(function emberStatus(){
+  const badge = $("emberBadge"); if (!badge) return;
+  const hour = Number(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hour12:false,timeZone:"Africa/Cairo"}).format(new Date()));
+  badge.textContent = hour < 11 ? "بنولّع الجمرة دلوقتي، أول طلب 12 الضهر"
+    : hour < 16 ? "الجمرة في عزّها دلوقتي"
+    : hour < 23 ? "ليلة الشوي شغالة، الجمرة مولعة"
+    : "آخر جمرة في الليلة، اطلب قبل ما نطفي";
+})();
