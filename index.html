@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="مطعم دار — مشويات وطواجن على أصولها. اعرف أقرب فرع ليك واطلب في دقيقة.">
+<meta name="description" content="جمرة — مشويات وطواجن على نار هادية. طبلية على قدّ عددكم، ووقت حقيقي قبل ما تطلب، ولو وصل بارد الحلو علينا.">
 <meta name="theme-color" content="#1e1b16">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'">
 <meta name="referrer" content="no-referrer">
-<title>دار — مشويات وطواجن | أقرب فرع ليك</title>
+<title>جمرة — مشويات على نار هادية | أقرب فرع ليك</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <a class="skip" href="#menu">تخطي إلى المنيو</a>
 <header class="topbar">
-  <a class="brand" href="#" aria-label="دار — الصفحة الرئيسية">
-    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="24" r="12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M24 12c4 5 4 19 0 24-4-5-4-19 0-24Z" fill="currentColor"/></svg>
-    <span>دار</span>
+  <a class="brand" href="#" aria-label="جمرة — الصفحة الرئيسية">
+    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3c3 7 10 11 10 20a10 10 0 1 1-20 0c0-5 3-8 5-12 1 3 2 4 4 6 0-5 0-9 1-14Z" fill="currentColor"/><path d="M24 22c2 3 5 5 5 9a5 5 0 1 1-10 0c0-4 3-6 5-9Z" fill="#faf6ef"/><path d="M10 42h28M14 46h20" stroke="#1e1b16" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="10" r="1.8" fill="currentColor"/><circle cx="8" cy="16" r="1.4" fill="currentColor"/></svg>
+    <span>جمرة</span>
   </a>
   <nav class="nav" aria-label="التنقل الرئيسي">
-    <a href="#menu">المنيو</a><a href="#branches">الفروع</a><a href="#story">حكايتنا</a><a href="#reserve">احجز طاولة</a>
+    <a href="#tray">الطبلية</a><a href="#menu">المنيو</a><a href="#branches">الفروع</a><a href="#story">حكايتنا</a><a href="#reserve">احجز طاولة</a>
   </nav>
   <div class="top-actions">
     <button id="installBtn" class="btn ghost" type="button" hidden>نزّل التطبيق</button>
@@ -35,32 +35,47 @@
 <main>
   <section class="hero">
     <div class="hero-copy">
-      <p class="kicker">مشويات فحم · طواجن بلدي · عيش بيطلع سخن</p>
-      <h1>الأكل اللي<br>بيتاكل <em>بالإيد</em><br>ويتشال في القلب</h1>
-      <p class="lead">من 2016 وإحنا بنشوي على فحم طبيعي، وبنخبز العيش قدامك، وبنقدم الطاجن وهو بيغلي. اختار أكلك، وهنقولك أقرب فرع ليك دلوقتي.</p>
+      <p class="kicker">جمرة واحدة · نار هادية · أكل بياخد وقته</p>
+      <h1>مش بنستعجل <em>النار</em>،<br>فالنار ما بتخذلناش</h1>
+      <p class="lead">إحنا مش أسرع مطعم في مصر، ومش هنقولك كده. الريش بتتشوي لما تطلب، وطاجن العكاوي بيقعد أربع ساعات على نار هادية. اللي نوعدك بيه حاجتين: نقولك الوقت الحقيقي قبل ما تطلب، ولو الأكل وصل بارد أو متأخر عن كلامنا، الحلو علينا.</p>
       <div class="hero-cta">
-        <a class="btn solid big" href="#menu">شوف المنيو واطلب</a>
-        <button id="locateBtn" class="btn outline big" type="button">اعرف أقرب فرع ليّا</button>
+        <a class="btn solid big" href="#tray">الطبلية على قدّكم</a>
+        <button id="locateBtn" class="btn outline big" type="button">أقرب جمرة ليّا</button>
       </div>
       <p class="nearest-line" id="nearestLine" role="status">بنحدد موقعك عشان نقولك أقرب فرع…</p>
       <ul class="hero-facts">
-        <li><b>4.9</b><span>تقييم 12 ألف عميل</span></li>
-        <li><b>35 دقيقة</b><span>متوسط التوصيل</span></li>
-        <li><b>6 فروع</b><span>في القاهرة الكبرى</span></li>
+        <li><b>4 ساعات</b><span>طاجن العكاوي على نار هادية</span></li>
+        <li><b>صفر</b><span>لحمة بتتشوي قبل ما تطلب</span></li>
+        <li><b>6 جمرات</b><span>في القاهرة الكبرى</span></li>
       </ul>
     </div>
     <figure class="hero-art">
-      <img src="images/hero.webp" alt="سفرة مشويات دار على الفحم مع سلطات وعيش بلدي" width="800" height="800" fetchpriority="high">
-      <figcaption>مشكل دار على الفحم — الطبق اللي بدأنا بيه</figcaption>
+      <img src="images/hero.webp" alt="طبلية مشويات جمرة على الفحم مع سلطات وعيش بلدي" width="800" height="800" fetchpriority="high">
+      <figcaption>دي مش صورة إعلان. دي طبلية ليلة جمعة عادية عندنا.</figcaption>
     </figure>
   </section>
 
-  <div class="marquee" aria-hidden="true"><span>كباب ضاني · ريش على الفحم · طاجن عكاوي · فتة بالخل والثوم · كنافة نابلسية · عصير قصب ·</span><span>كباب ضاني · ريش على الفحم · طاجن عكاوي · فتة بالخل والثوم · كنافة نابلسية · عصير قصب ·</span></div>
+  <div class="marquee" aria-hidden="true"><span>على مهلك · النار الهادية ما بتكذبش · الطبلية على قدّكم · لو وصل بارد الحلو علينا ·</span><span>على مهلك · النار الهادية ما بتكذبش · الطبلية على قدّكم · لو وصل بارد الحلو علينا ·</span></div>
+
+
+  <section id="tray" class="section tray">
+    <div class="tray-copy">
+      <p class="kicker">ميزتنا اللي محدش بيقلدها بسهولة</p>
+      <h2>الطبلية على قدّكم</h2>
+      <p>بدل ما تقعدوا تحسبوا مين هياكل إيه، قولنا انتوا كام واحد وإحنا نركّب الطبلية: مشويات وطواجن وسلطات وحلو، بسعر واضح للفرد قبل ما تطلب. لا زيادة تترمي، ولا حد يقوم جعان.</p>
+      <div class="tray-btns" role="group" aria-label="عدد الأفراد">
+        <button type="button" class="tray-btn" data-n="2">إحنا 2</button>
+        <button type="button" class="tray-btn active" data-n="4">إحنا 4</button>
+        <button type="button" class="tray-btn" data-n="6">إحنا 6</button>
+      </div>
+    </div>
+    <div class="tray-card" id="trayCard" aria-live="polite"></div>
+  </section>
 
   <section id="menu" class="section">
     <div class="section-head">
-      <div><p class="kicker">المنيو</p><h2>اطلب اللي نفسك فيه</h2></div>
-      <p class="section-note">الأسعار بالجنيه وشاملة الضريبة. أي صنف يوصلك مش سخن، تمنه علينا.</p>
+      <div><p class="kicker">المنيو</p><h2>كل طبق له وقت، وإحنا محترمينه</h2></div>
+      <p class="section-note">الأسعار بالجنيه وشاملة الضريبة. ولو صنف خلص النهاردة هنقولك خلص، مش هنبدّله من وراك.</p>
     </div>
     <div class="filters" id="filters" role="tablist" aria-label="تصنيفات المنيو"></div>
     <div class="menu-grid" id="menuGrid"></div>
@@ -68,7 +83,7 @@
 
   <section id="branches" class="section branches">
     <div class="section-head">
-      <div><p class="kicker">فروعنا</p><h2>أقرب دار ليك</h2></div>
+      <div><p class="kicker">فروعنا</p><h2>أقرب جمرة ليك</h2></div>
       <div class="branch-tools">
         <button id="locateBtn2" class="btn solid" type="button">حدّد موقعي</button>
         <label class="area-label">أو اختار منطقتك
@@ -83,17 +98,17 @@
   <section id="story" class="section story">
     <div class="story-copy">
       <p class="kicker">حكايتنا</p>
-      <h2>بدأنا بمحل صغير في الزمالك، ولسه بنشوي بنفس الطريقة</h2>
-      <p>الحاج محمود فتح أول دار سنة 2016 بفرن فحم واحد وترابيزتين. القاعدة من يومها ما اتغيرتش: لحمة بلدي بتتقطع الصبح، تتبيلة بتتعمل في المحل، وعيش بيطلع من الفرن على الطاولة. كبرنا وبقينا ستة فروع، بس كل فرع فيه نفس الفرن ونفس الريحة.</p>
+      <h2>جمرة ولّعت على سطح في شبرا، ولسه ما طفتش</h2>
+      <p>سنة 2016 الحاج محمود ولّع فحم على سطح بيته في شبرا عشان يعزم جيرانه. الريحة نزلت الشارع، وناس ما يعرفهاش طلعت تسأله: بتشتري منين؟ تاني يوم جاله أول طلب بفلوس، فحط ترابيزتين وسمّى المكان على الحاجة الوحيدة اللي ما يقدرش يستغنى عنها: الجمرة. كبرنا وبقينا ستة فروع، ولسه كل فرع بيولّع جمرته الصبح ويفضل محافظ عليها لآخر طلب في الليل.</p>
       <ul class="story-points">
-        <li>فحم طبيعي، من غير غاز ولا كهربا في الشوي</li>
-        <li>مطبخ مفتوح تشوف أكلك وهو بيتحضر</li>
-        <li>خضار ولحوم من موردين محليين كل يوم</li>
+        <li>مفيش لحمة بتلمس النار قبل ما تطلبها</li>
+        <li>الطاجن بيطلع لما يخلص وقته، مش لما تستعجلنا</li>
+        <li>بنقولك الوقت الحقيقي، ولو كذبنا الحلو علينا</li>
       </ul>
     </div>
-    <figure class="story-art"><img src="images/story.webp" alt="فرن فحم دار وعيش بلدي بيطلع سخن" width="800" height="800" loading="lazy"></figure>
+    <figure class="story-art"><img src="images/story.webp" alt="جمرة الفحم وعيش بلدي بيطلع سخن" width="800" height="800" loading="lazy"></figure>
     <blockquote class="quote">
-      <p>«أحسن مشويات كلتها في القاهرة من سنين. الريش بتقع من العضم، والخدمة تحسسك إنك في بيتك.»</p>
+      <p>«بطلب منهم كل جمعة من سنتين. مرة الطلب اتأخر عشر دقايق عن اللي قالوه، بعتوا الكنافة هدية من غير ما أطلب. من يومها ما غيّرتهمش.»</p>
       <cite>— سارة م.، عميلة فرع المعادي</cite>
       <div class="quote-stars" aria-label="خمس نجوم">★★★★★</div>
     </blockquote>
@@ -102,8 +117,8 @@
   <section id="reserve" class="section reserve">
     <div>
       <p class="kicker">احجز طاولة</p>
-      <h2>جاي مع العيلة؟ احجز مكانك</h2>
-      <p class="section-note">سيب اسمك ورقمك وعدد الأفراد، وهنأكد الحجز برسالة واتساب في أقل من ساعة في مواعيد العمل.</p>
+      <h2>جايين كام واحد؟ سيب الباقي علينا</h2>
+      <p class="section-note">قولنا عددكم وهنجهّز الطبلية على قدّكم قبل ما توصلوا. التأكيد برسالة واتساب في أقل من ساعة في مواعيد العمل.</p>
     </div>
     <form id="reserveForm" class="reserve-form" novalidate>
       <label>الاسم<input id="rName" autocomplete="name" maxlength="60" required></label>
@@ -119,14 +134,14 @@
 </main>
 
 <footer>
-  <div class="foot-brand">دار</div>
+  <div class="foot-brand">جمرة</div>
   <p>مشويات وطواجن على أصولها — القاهرة الكبرى</p>
   <p class="foot-small">يوميًا من 12 ظهرًا حتى 1 بعد منتصف الليل · <span dir="ltr">+20 100 000 0000</span></p>
-  <p class="foot-small">© <span id="year"></span> مطعم دار. كل الحقوق محفوظة.</p>
+  <p class="foot-small">النار الهادية ما بتكذبش. © <span id="year"></span> مطعم جمرة.</p>
 </footer>
 
 <nav class="mobile-nav" aria-label="تنقل سريع">
-  <a href="#menu">المنيو</a><a href="#branches">أقرب فرع</a>
+  <a href="#tray">الطبلية</a><a href="#menu">المنيو</a><a href="#branches">أقرب فرع</a>
   <button id="cartBtnMobile" type="button">طلبك · <span id="cartCountMobile">0</span></button>
   <a href="#reserve">احجز</a>
 </nav>
@@ -148,6 +163,6 @@
     </form>
   </aside>
 </div>
-<script src="app.js?v=3" defer></script>
+<script src="app.js?v=4" defer></script>
 </body>
 </html>

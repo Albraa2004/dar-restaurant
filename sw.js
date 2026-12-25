@@ -1,5 +1,5 @@
-const CACHE = "dar-v3";
-const ASSETS = ["./", "./index.html", "./styles.css?v=3", "./app.js?v=3", "./manifest.webmanifest", "./icon.svg", "./images/hero.webp", "./images/story.webp", "./images/grill.webp", "./images/dish-01.webp", "./images/dish-02.webp", "./images/dish-03.webp", "./images/dish-04.webp", "./images/dish-05.webp", "./images/dish-06.webp", "./images/dish-07.webp", "./images/dish-08.webp", "./images/dish-09.webp", "./images/dish-10.webp", "./images/dish-11.webp", "./images/dish-12.webp", "./images/dish-13.webp"];
+const CACHE = "jamra-v4";
+const ASSETS = ["./", "./index.html", "./styles.css?v=4", "./app.js?v=4", "./manifest.webmanifest", "./icon.svg", "./images/hero.webp", "./images/story.webp", "./images/grill.webp", "./images/dish-01.webp", "./images/dish-02.webp", "./images/dish-03.webp", "./images/dish-04.webp", "./images/dish-05.webp", "./images/dish-06.webp", "./images/dish-07.webp", "./images/dish-08.webp", "./images/dish-09.webp", "./images/dish-10.webp", "./images/dish-11.webp", "./images/dish-12.webp", "./images/dish-13.webp"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });

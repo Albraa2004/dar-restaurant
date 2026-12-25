@@ -1,17 +1,17 @@
 "use strict";
-/* مطعم دار — عدّل هنا فقط قبل النشر: رقم واتساب المطعم بصيغة دولية من غير + */
+/* مطعم جمرة — عدّل هنا فقط قبل النشر: رقم واتساب المطعم بصيغة دولية من غير + */
 const WHATSAPP_NUMBER = "201000000000";
 
 const MENU = [
-  {id:1,cat:"مشويات",name:"مشكل دار على الفحم",desc:"كباب وكفتة وريش وفراخ مشوية على فحم طبيعي، مع أرز بسمتي وسلطات وعيش بلدي سخن.",price:520,tag:"الأكثر طلبًا"},
+  {id:1,cat:"مشويات",name:"مشكل جمرة على الفحم",desc:"كباب وكفتة وريش وفراخ مشوية على فحم طبيعي، مع أرز بسمتي وسلطات وعيش بلدي سخن.",price:520,tag:"الأكثر طلبًا"},
   {id:2,cat:"مشويات",name:"ريش ضاني",desc:"ريش ضاني بلدي متبلة بالروزماري والثوم، بتتشوي على طلبك بالدرجة اللي تحبها.",price:460,tag:"توقيع الشيف"},
   {id:3,cat:"مشويات",name:"كباب وكفتة",desc:"نص كيلو كباب وكفتة ضاني، طحينة وسلطة بلدي وبطاطس محمرة.",price:430},
-  {id:4,cat:"مشويات",name:"فرخة مشوية كاملة",desc:"فرخة بلدي متبلة 12 ساعة في زبادي وبهارات دار، مع ثومية وبطاطس.",price:340},
+  {id:4,cat:"مشويات",name:"فرخة مشوية كاملة",desc:"فرخة بلدي متبلة 12 ساعة في زبادي وبهاراتنا، مع ثومية وبطاطس.",price:340},
   {id:5,cat:"طواجن",name:"طاجن عكاوي بالبصل",desc:"عكاوي مستوية على نار هادية أربع ساعات مع بصل مكرمل، وبتتقدم بتغلي في الطاجن.",price:390,tag:"يستاهل التجربة"},
   {id:6,cat:"طواجن",name:"فتة لحمة بالخل والثوم",desc:"فتة مصرية على أصولها: عيش محمص وأرز وصلصة خل وثوم وقطع لحمة محمرة.",price:270},
   {id:7,cat:"طواجن",name:"طاجن بامية باللحمة",desc:"بامية بلدي ولحمة موزة في صلصة طماطم بالثوم والكزبرة.",price:290},
   {id:8,cat:"مقبلات",name:"ممبار محشي",desc:"ممبار محشي أرز متبل ومتحمر، مع سلطة خضراء وليمون.",price:170},
-  {id:9,cat:"مقبلات",name:"سلطات دار",desc:"طحينة وبابا غنوج وسلطة بلدي، مع عيش بلدي طالع من الفرن.",price:75},
+  {id:9,cat:"مقبلات",name:"سلطات جمرة",desc:"طحينة وبابا غنوج وسلطة بلدي، مع عيش بلدي طالع من الفرن.",price:75},
   {id:10,cat:"مقبلات",name:"بطاطس بالجبنة",desc:"بطاطس مقرمشة بصوص جبنة شيدر وهالبينو.",price:105},
   {id:11,cat:"حلويات ومشروبات",name:"كنافة نابلسية",desc:"كنافة بالجبنة العكاوي وفستق حلبي، بتتعمل على الطلب.",price:125,tag:"حلو الختام"},
   {id:12,cat:"حلويات ومشروبات",name:"أم علي بالمكسرات",desc:"أم علي باللبن والقشطة البلدي والمكسرات المحمصة.",price:95},
@@ -146,7 +146,7 @@ $("orderForm").addEventListener("submit", e => {
   if (!validPhone(phone)) return setMsg(msg, "اكتب رقم موبايل مصري صحيح من 11 رقم يبدأ بـ01.", false);
   if (address.length < 8) return setMsg(msg, "اكتب عنوان توصيل واضح: المنطقة والشارع ورقم العمارة.", false);
   const total = entries.reduce((s,x) => s + x.item.price * x.qty, 0);
-  const lines = ["طلب جديد من موقع دار", ""];
+  const lines = ["طلب جديد من موقع جمرة", ""];
   if (nearestBranch) lines.push("الفرع الأقرب: " + nearestBranch.name, "");
   entries.forEach(x => lines.push("- " + x.item.name + " × " + x.qty + " = " + x.item.price * x.qty + " ج.م"));
   lines.push("", "الإجمالي: " + total + " ج.م", "الاسم: " + name, "الموبايل: " + phone, "العنوان: " + address);
@@ -252,7 +252,7 @@ $("reserveForm").addEventListener("submit", e => {
   if (name.length < 2) return setMsg(msg, "اكتب اسمك.", false);
   if (!validPhone(phone)) return setMsg(msg, "اكتب رقم موبايل مصري صحيح من 11 رقم.", false);
   if (!date || !time) return setMsg(msg, "اختار اليوم والساعة.", false);
-  const text = ["حجز طاولة في دار", "الاسم: " + name, "الموبايل: " + phone,
+  const text = ["حجز طاولة في جمرة", "الاسم: " + name, "الموبايل: " + phone,
     "الفرع: " + branch, "عدد الأفراد: " + guests, "اليوم: " + date, "الساعة: " + time].join("\n");
   setMsg(msg, "تمام، هنفتح واتساب لتأكيد الحجز مع الفرع.", true);
   window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
@@ -306,3 +306,33 @@ const revealIO = new IntersectionObserver(es => es.forEach(e => {
 }), {threshold:.12});
 document.querySelectorAll(".section-head,.hero-copy,.hero-art,.story-art,.quote,.reserve > div,.filters")
   .forEach(el => { el.classList.add("reveal"); revealIO.observe(el); });
+
+/* ---------- الطبلية على قدّكم ---------- */
+const TRAYS = {
+  2:{note:"عشا خفيف لاتنين: كباب وكفتة وسلطات وكنافة تتقسم.",items:[[3,1],[9,1],[11,1]]},
+  4:{note:"طبلية العيلة: مشكل جمرة وفتة وسلطات وأم علي في النص.",items:[[1,1],[6,1],[9,1],[12,1]]},
+  6:{note:"لمة كبيرة: مشكلين وطاجن عكاوي وسلطات وكنافة للكل.",items:[[1,2],[5,1],[9,2],[11,2]]}
+};
+function renderTray(n){
+  const tray = TRAYS[n]; if (!tray) return;
+  const rows = tray.items.map(([id,qty]) => ({item:MENU.find(i=>i.id===id), qty}));
+  const total = rows.reduce((s,r)=>s+r.item.price*r.qty,0);
+  const card = $("trayCard"); card.replaceChildren();
+  const h = document.createElement("h3"); h.textContent = "طبلية " + n + " أفراد";
+  const note = document.createElement("p"); note.className="tray-note"; note.textContent = tray.note;
+  const ul = document.createElement("ul"); ul.className="tray-items";
+  rows.forEach(r=>{ const li=document.createElement("li");
+    li.textContent = (r.qty>1 ? r.qty+"× " : "") + r.item.name; ul.append(li); });
+  const price = document.createElement("p"); price.className="tray-price";
+  price.textContent = money(total) + " ج.م · يعني " + money(Math.round(total/n)) + " ج.م للفرد";
+  const add = document.createElement("button"); add.type="button"; add.className="btn solid big full";
+  add.textContent = "ضيف الطبلية كلها لطلبي";
+  add.onclick = () => { rows.forEach(r=>{ cart[r.item.id]=Math.min(20,(cart[r.item.id]||0)+r.qty); });
+    saveCart(); renderCart(); popCart(); showToast("طبلية " + n + " أفراد اتضافت لطلبك"); };
+  card.append(h,note,ul,price,add);
+}
+document.querySelectorAll(".tray-btn").forEach(btn=>{
+  btn.onclick=()=>{ document.querySelectorAll(".tray-btn").forEach(x=>x.classList.toggle("active",x===btn));
+    renderTray(Number(btn.dataset.n)); };
+});
+renderTray(4);
