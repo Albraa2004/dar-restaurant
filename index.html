@@ -25,7 +25,10 @@
   </nav>
   <div class="top-actions">
     <button id="installBtn" class="btn ghost" type="button" hidden>نزّل التطبيق</button>
-    <button id="cartBtn" class="btn solid" type="button">طلبك · <span id="cartCount">0</span></button>
+    <button id="cartBtn" class="btn solid cart-btn" type="button" aria-label="افتح عربة التسوق">
+      <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2.5 3h2l2.6 12.4a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L21.5 7H6"/></svg>
+      <span>طلبك</span><span id="cartCount" class="cart-badge">0</span>
+    </button>
   </div>
 </header>
 
@@ -46,17 +49,8 @@
         <li><b>6 فروع</b><span>في القاهرة الكبرى</span></li>
       </ul>
     </div>
-    <figure class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 520 520" role="img">
-        <circle cx="260" cy="260" r="238" fill="#e9dfce"/>
-        <circle cx="260" cy="260" r="196" fill="#faf6ef"/>
-        <circle cx="260" cy="260" r="150" fill="#f1e7d3"/>
-        <g fill="#8a4b2a"><rect x="150" y="196" width="220" height="34" rx="17" transform="rotate(-14 260 213)"/><rect x="150" y="252" width="220" height="34" rx="17" transform="rotate(-14 260 269)"/><rect x="150" y="308" width="220" height="34" rx="17" transform="rotate(-14 260 325)"/></g>
-        <g stroke="#5b3a22" stroke-width="7" stroke-linecap="round"><path d="M128 252 392 186"/><path d="M128 308 392 242"/><path d="M128 364 392 298"/></g>
-        <g fill="#c2512f"><circle cx="196" cy="176" r="17"/><circle cx="330" cy="150" r="13"/><circle cx="356" cy="356" r="16"/><circle cx="170" cy="372" r="12"/></g>
-        <g fill="#5b6236"><ellipse cx="238" cy="146" rx="26" ry="11" transform="rotate(-24 238 146)"/><ellipse cx="372" cy="252" rx="26" ry="11" transform="rotate(28 372 252)"/><ellipse cx="150" cy="300" rx="24" ry="10" transform="rotate(-38 150 300)"/></g>
-        <g fill="none" stroke="#c9b896" stroke-width="3" stroke-linecap="round"><path d="M216 96c-12-16 12-24 0-42"/><path d="M262 92c-12-16 12-24 0-42"/><path d="M308 96c-12-16 12-24 0-42"/></g>
-      </svg>
+    <figure class="hero-art">
+      <img src="images/hero.webp" alt="سفرة مشويات دار على الفحم مع سلطات وعيش بلدي" width="800" height="800" fetchpriority="high">
       <figcaption>مشكل دار على الفحم — الطبق اللي بدأنا بيه</figcaption>
     </figure>
   </section>
@@ -97,6 +91,7 @@
         <li>خضار ولحوم من موردين محليين كل يوم</li>
       </ul>
     </div>
+    <figure class="story-art"><img src="images/story.webp" alt="فرن فحم دار وعيش بلدي بيطلع سخن" width="800" height="800" loading="lazy"></figure>
     <blockquote class="quote">
       <p>«أحسن مشويات كلتها في القاهرة من سنين. الريش بتقع من العضم، والخدمة تحسسك إنك في بيتك.»</p>
       <cite>— سارة م.، عميلة فرع المعادي</cite>

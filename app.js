@@ -56,8 +56,12 @@ function renderFilters(){
 }
 function renderMenu(cat = "الكل"){
   const items = MENU.filter(i => cat === "الكل" || i.cat === cat);
-  $("menuGrid").replaceChildren(...items.map(item => {
+  $("menuGrid").replaceChildren(...items.map((item, idx) => {
     const card = document.createElement("article"); card.className = "dish";
+    card.style.animationDelay = (idx % 8) * 55 + "ms";
+    const img = document.createElement("img"); img.className = "dish-img";
+    img.src = "images/dish-" + String(item.id).padStart(2, "0") + ".webp";
+    img.alt = item.name; img.loading = "lazy"; img.width = 720; img.height = 540;
     const top = document.createElement("div"); top.className = "dish-top";
     const h = document.createElement("h3"); h.textContent = item.name;
     const dots = document.createElement("span"); dots.className = "dots";
@@ -73,9 +77,14 @@ function renderMenu(cat = "الكل"){
     const add = document.createElement("button");
     add.type = "button"; add.className = "add-btn"; add.textContent = "ضيف لطلبك";
     add.setAttribute("aria-label", "ضيف " + item.name + " لطلبك");
-    add.onclick = () => { cart[item.id] = Math.min(20, (cart[item.id] || 0) + 1); saveCart(); renderCart(); };
+    add.onclick = () => {
+      cart[item.id] = Math.min(20, (cart[item.id] || 0) + 1); saveCart(); renderCart();
+      flyToCart(img); showToast("اتضاف " + item.name + " لطلبك");
+      add.classList.add("added"); add.textContent = "اتضاف ✓";
+      setTimeout(() => { add.classList.remove("added"); add.textContent = "ضيف لطلبك"; }, 1100);
+    };
     row.append(add);
-    card.append(top, p, row);
+    card.append(img, top, p, row);
     return card;
   }));
 }
@@ -268,3 +277,32 @@ if ("serviceWorker" in navigator) {
 $("year").textContent = new Date().getFullYear();
 renderFilters(); renderMenu(); renderBranches(BRANCHES.map(b => ({...b, dist:null}))); renderCart();
 locate(); /* تحديد الموقع مباشرة عند فتح الموقع */
+
+/* ---------- أنيميشن: طيران الصورة للعربة + تنبيه + ظهور عند التمرير ---------- */
+function flyToCart(img){
+  const cartBtn = $("cartBtn");
+  if (!img || !cartBtn || matchMedia("(prefers-reduced-motion: reduce)").matches) { popCart(); return; }
+  const a = img.getBoundingClientRect(), b = cartBtn.getBoundingClientRect();
+  const ghost = img.cloneNode(); ghost.className = "fly-img";
+  Object.assign(ghost.style, {left:a.left+"px", top:a.top+"px", width:a.width+"px", height:a.height+"px"});
+  document.body.append(ghost);
+  const dx = b.left + b.width/2 - (a.left + a.width/2), dy = b.top + b.height/2 - (a.top + a.height/2);
+  ghost.animate([
+    {transform:"translate(0,0) scale(1)", opacity:1, borderRadius:"16px"},
+    {transform:`translate(${dx*.55}px,${dy*.72 - 70}px) scale(.42) rotate(-4deg)`, opacity:.95, offset:.62},
+    {transform:`translate(${dx}px,${dy}px) scale(.07) rotate(6deg)`, opacity:.25, borderRadius:"50%"}
+  ], {duration:780, easing:"cubic-bezier(.3,.7,.3,1)"}).onfinish = () => { ghost.remove(); popCart(); };
+}
+function popCart(){ const c = $("cartBtn"); c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); }
+let toastTimer;
+function showToast(msg){
+  let t = document.querySelector(".toast");
+  if (!t) { t = document.createElement("div"); t.className = "toast"; t.setAttribute("role","status"); document.body.append(t); }
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 1900);
+}
+const revealIO = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("in"); revealIO.unobserve(e.target); }
+}), {threshold:.12});
+document.querySelectorAll(".section-head,.hero-copy,.hero-art,.story-art,.quote,.reserve > div,.filters")
+  .forEach(el => { el.classList.add("reveal"); revealIO.observe(el); });
